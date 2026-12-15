@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.CountriesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
+    Title="World Explorer">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="14" RowSpacing="10">
+
+        <!-- Search bar + Refresh button (manual refresh avoids hitting GitHub on every keystroke). -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <SearchBar
+                x:Name="SearchInput"
+                Grid.Column="0"
+                Placeholder="Search country by name..."
+                TextChanged="OnSearchTextChanged" />
+
+            <Button
+                Grid.Column="1"
+                Text="Refresh"
+                Clicked="OnRefreshClicked" />
+        </Grid>
+
+        <!-- Region filter, sort dropdown, and Favourites-only switch. -->
+        <FlexLayout
+            Grid.Row="1"
+            Wrap="Wrap"
+            JustifyContent="SpaceBetween"
+            AlignItems="Center">
+
+            <Picker
+                x:Name="RegionPicker"
+                Title="Region"
+                WidthRequest="160"
+                SelectedIndexChanged="OnFilterChanged" />
+
+            <Picker
+                x:Name="SortPicker"
+                Title="Sort by"
+                WidthRequest="160"
+                SelectedIndexChanged="OnFilterChanged" />
+
+            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                <Label Text="Favourites only" VerticalOptions="Center" />
+                <Switch
+                    x:Name="FavouritesSwitch"
+                    Toggled="OnFavouritesToggled" />
+            </HorizontalStackLayout>
+        </FlexLayout>
+
+        <!-- Pull-to-refresh country list. -->
+        <RefreshView
+            x:Name="CountriesRefreshView"
+            Grid.Row="2"
+            Refreshing="OnRefreshing">
+
+            <CollectionView
+                x:Name="CountriesView"
+                SelectionMode="Single"
+                SelectionChanged="OnCountrySelected">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                        <Label Text="No countries to display." FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label
+                            x:Name="EmptyHintLabel"
+                            Text="Check your connection or clear filters."
+                            Opacity="0.75"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CountryRecord">
+                        <Border Margin="0,4" Padding="12" StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="68,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                                <Image
+                                    Grid.Column="0"
+                                    Source="{Binding FlagUrl}"
+                                    WidthRequest="68"
+                                    HeightRequest="44"
+                                    Aspect="AspectFit" />
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding DisplayName}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding RegionDisplay}" FontSize="13" Opacity="0.75" />
+                                    <Label Text="{Binding CapitalDisplay, StringFormat='Capital: {0}'}" FontSize="12" Opacity="0.7" />
+                                </VerticalStackLayout>
+
+                                <Button
+                                    Grid.Column="2"
+                                    Text="{Binding FavouriteButtonText}"
+                                    Clicked="OnFavouriteClicked"
+                                    CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Status bar showing cache/online status and loading spinner. -->
+        <HorizontalStackLayout Grid.Row="3" Spacing="8" VerticalOptions="Center">
+            <ActivityIndicator x:Name="BusyIndicator" IsRunning="False" IsVisible="False" />
+            <Label x:Name="StatusLabel" Text="Ready." FontSize="12" Opacity="0.8" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>
