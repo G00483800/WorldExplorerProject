@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.CountryDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Country Details">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14" MaximumWidthRequest="760">
+
+            <Border Padding="12" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10">
+                    <Image
+                        x:Name="FlagImage"
+                        HeightRequest="180"
+                        Aspect="AspectFit"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        x:Name="NameLabel"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center" />
+
+                    <Button
+                        x:Name="FavouriteButton"
+                        Text="Add to Favourites"
+                        Clicked="OnToggleFavouriteClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="14" StrokeShape="RoundRectangle 14">
+                <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Capital" FontAttributes="Bold" />
+                    <Label x:Name="CapitalLabel" Grid.Row="0" Grid.Column="1" />
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="Region" FontAttributes="Bold" />
+                    <Label x:Name="RegionLabel" Grid.Row="1" Grid.Column="1" />
+
+                    <Label Grid.Row="2" Grid.Column="0" Text="Subregion" FontAttributes="Bold" />
+                    <Label x:Name="SubregionLabel" Grid.Row="2" Grid.Column="1" />
+
+                    <Label Grid.Row="3" Grid.Column="0" Text="Population" FontAttributes="Bold" />
+                    <Label x:Name="PopulationLabel" Grid.Row="3" Grid.Column="1" />
+
+                    <Label Grid.Row="4" Grid.Column="0" Text="Area" FontAttributes="Bold" />
+                    <Label x:Name="AreaLabel" Grid.Row="4" Grid.Column="1" />
+
+                    <Label Grid.Row="5" Grid.Column="0" Text="Languages" FontAttributes="Bold" />
+                    <Label x:Name="LanguagesLabel" Grid.Row="5" Grid.Column="1" />
+
+                    <Label Grid.Row="6" Grid.Column="0" Text="Currencies" FontAttributes="Bold" />
+                    <Label x:Name="CurrenciesLabel" Grid.Row="6" Grid.Column="1" />
+
+                    <Label Grid.Row="7" Grid.Column="0" Text="Coordinates" FontAttributes="Bold" />
+                    <Label x:Name="CoordinatesLabel" Grid.Row="7" Grid.Column="1" />
+                </Grid>
+            </Border>
+
+            <Border Padding="14" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Borders" FontAttributes="Bold" />
+                    <Label x:Name="BordersLabel" Opacity="0.85" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
