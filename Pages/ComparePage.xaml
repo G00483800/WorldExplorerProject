@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.ComparePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Compare Countries">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+
+            <!-- Pickers stay side-by-side on wide screens; cards below stay easy to read. -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Picker
+                    x:Name="LeftCountryPicker"
+                    Grid.Column="0"
+                    Title="Country A"
+                    SelectedIndexChanged="OnSelectionChanged" />
+
+                <Picker
+                    x:Name="RightCountryPicker"
+                    Grid.Column="1"
+                    Title="Country B"
+                    SelectedIndexChanged="OnSelectionChanged" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <!-- Left country card -->
+                <Border Grid.Column="0" Padding="12" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="6">
+                        <Image x:Name="LeftFlagImage" HeightRequest="90" Aspect="AspectFit" />
+                        <Label x:Name="LeftNameLabel" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="LeftCapitalLabel" FontSize="13" />
+                        <Label x:Name="LeftRegionLabel" FontSize="13" />
+                        <Label x:Name="LeftPopulationLabel" FontSize="13" />
+                        <Label x:Name="LeftAreaLabel" FontSize="13" />
+                        <Label x:Name="LeftLanguagesLabel" FontSize="13" />
+                        <Label x:Name="LeftCurrenciesLabel" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Right country card -->
+                <Border Grid.Column="1" Padding="12" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="6">
+                        <Image x:Name="RightFlagImage" HeightRequest="90" Aspect="AspectFit" />
+                        <Label x:Name="RightNameLabel" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="RightCapitalLabel" FontSize="13" />
+                        <Label x:Name="RightRegionLabel" FontSize="13" />
+                        <Label x:Name="RightPopulationLabel" FontSize="13" />
+                        <Label x:Name="RightAreaLabel" FontSize="13" />
+                        <Label x:Name="RightLanguagesLabel" FontSize="13" />
+                        <Label x:Name="RightCurrenciesLabel" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Quick numeric comparison summary -->
+            <Border Padding="12" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Quick Comparison" FontAttributes="Bold" />
+                    <Label x:Name="PopulationDeltaLabel" />
+                    <Label x:Name="AreaDeltaLabel" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
