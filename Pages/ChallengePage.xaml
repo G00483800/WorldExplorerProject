@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.ChallengePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorldExplorer.Models"
+    Title="Geography Challenge">
+
+    <!-- ScrollView lets smaller screens or landscape windows scroll without clipping. -->
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14" MaximumWidthRequest="720">
+
+            <!-- Summary card showing saved quiz stats from user_state.json. -->
+            <Border Padding="12" StrokeShape="RoundRectangle 12">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                        <Label Text="Best Score" FontSize="12" Opacity="0.7" HorizontalTextAlignment="Center" />
+                        <Label x:Name="BestScoreLabel" Text="0%" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="Average" FontSize="12" Opacity="0.7" HorizontalTextAlignment="Center" />
+                        <Label x:Name="AverageScoreLabel" Text="0%" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="Attempts" FontSize="12" Opacity="0.7" HorizontalTextAlignment="Center" />
+                        <Label x:Name="AttemptsCountLabel" Text="0" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Active quiz round card: prompt, optional flag image, 4 answer buttons, feedback. -->
+            <Border Padding="16" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="ProgressLabel" Grid.Column="0" Text="Question 0 of 0" FontAttributes="Bold" />
+                        <Label x:Name="CurrentScoreLabel" Grid.Column="1" Text="Score: 0" FontAttributes="Bold" />
+                    </Grid>
+
+                    <Image
+                        x:Name="QuestionFlagImage"
+                        HeightRequest="130"
+                        Aspect="AspectFit"
+                        IsVisible="False" />
+
+                    <Label x:Name="PromptLabel" Text="Tap Start Challenge to begin." FontSize="19" FontAttributes="Bold" />
+
+                    <Button x:Name="Option0Button" Clicked="OnAnswerClicked" IsVisible="False" />
+                    <Button x:Name="Option1Button" Clicked="OnAnswerClicked" IsVisible="False" />
+                    <Button x:Name="Option2Button" Clicked="OnAnswerClicked" IsVisible="False" />
+                    <Button x:Name="Option3Button" Clicked="OnAnswerClicked" IsVisible="False" />
+
+                    <Label x:Name="FeedbackLabel" FontSize="14" Opacity="0.85" />
+
+                    <Button
+                        x:Name="StartOrNextButton"
+                        Text="Start Challenge"
+                        Clicked="OnStartOrNextClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recent quiz attempts list. -->
+            <Label Text="Recent Results" FontAttributes="Bold" FontSize="16" />
+            <CollectionView x:Name="HistoryView" HeightRequest="180">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:QuizAttempt">
+                        <Border Margin="0,3" Padding="10" StrokeShape="RoundRectangle 10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding CompletedUtc, StringFormat='{0:dd MMM yyyy HH:mm}'}" />
+                                <Label Grid.Column="1" Text="{Binding Score, StringFormat='Score: {0}'}" FontAttributes="Bold" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
