@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Settings">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14" MaximumWidthRequest="680">
+
+            <!-- Custom profile image saved locally via FilePicker -->
+            <Border Padding="14" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Image
+                        x:Name="AvatarImage"
+                        WidthRequest="110"
+                        HeightRequest="110"
+                        Aspect="AspectFill" />
+
+                    <Button
+                        Text="Choose Custom Image"
+                        Clicked="OnPickAvatarClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Display and default filter preferences -->
+            <Border Padding="14" StrokeShape="RoundRectangle 14">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Dark Theme" VerticalOptions="Center" />
+                        <Switch x:Name="DarkThemeSwitch" Grid.Column="1" Toggled="OnSettingChanged" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Compact Numbers (e.g. 5.2M)" VerticalOptions="Center" />
+                        <Switch x:Name="CompactNumbersSwitch" Grid.Column="1" Toggled="OnSettingChanged" />
+                    </Grid>
+
+                    <Label Text="Default Region" FontAttributes="Bold" />
+                    <Picker x:Name="DefaultRegionPicker" SelectedIndexChanged="OnSettingChanged" />
+
+                    <Label Text="Default Sort Order" FontAttributes="Bold" />
+                    <Picker x:Name="DefaultSortPicker" SelectedIndexChanged="OnSettingChanged" />
+
+                    <Label Text="Quiz Questions Per Round" FontAttributes="Bold" />
+                    <Picker x:Name="QuestionCountPicker" SelectedIndexChanged="OnSettingChanged" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Save Settings"
+                Clicked="OnSaveClicked" />
+
+            <Label x:Name="SaveStatusLabel" FontSize="12" Opacity="0.8" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
