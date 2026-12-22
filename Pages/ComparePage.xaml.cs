@@ -2,7 +2,7 @@ using WorldExplorer.Models;
 using WorldExplorer.Services;
 
 namespace WorldExplorer.Pages;
-
+// Side-by-side comparison view for two countries (population, area, region, language, currency)
 public partial class ComparePage : ContentPage
 {
     private readonly CountryDataService _dataService;
@@ -21,8 +21,9 @@ public partial class ComparePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-
+        // Reload preferences each time so Compact Numbers changes are respected
         _prefs = await _storage.LoadUserStateAsync();
+        // Load and sort countries once, then populate both pickers with default selections
         if (_countries.Count == 0)
         {
             var (countries, _, _) = await _dataService.LoadCountriesAsync();
@@ -41,9 +42,9 @@ public partial class ComparePage : ContentPage
 
         UpdateComparison();
     }
-
+    // Recompute cards and deltas whenever either country picker changes
     private void OnSelectionChanged(object sender, EventArgs e) => UpdateComparison();
-
+    // Populates both comparison cards and calculates population/area differences
     private void UpdateComparison()
     {
         if (LeftCountryPicker.SelectedIndex < 0 || RightCountryPicker.SelectedIndex < 0)
@@ -77,6 +78,7 @@ public partial class ComparePage : ContentPage
         var popWinner = left.Population >= right.Population ? left.DisplayName : right.DisplayName;
         PopulationDeltaLabel.Text = $"{popWinner} has {FormatNumber(popDiff, _prefs.UseCompactNumbers)} more people.";
 
+        // Area difference summary (falls back when either country lacks area data)
         if (left.Area is > 0 && right.Area is > 0)
         {
             var areaDiff = Math.Abs(left.Area.Value - right.Area.Value);
@@ -89,6 +91,7 @@ public partial class ComparePage : ContentPage
         }
     }
 
+    // Formats numeric metrics either with thousands separators or compact K/M/B suffixes
     private static string FormatNumber(double value, bool compact)
     {
         if (!compact) return $"{value:N0}";
