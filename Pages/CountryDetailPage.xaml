@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- Detail view displaying flag, key facts, and bordering countries for a selected CountryRecord -->
 <ContentPage
     x:Class="WorldExplorer.Pages.CountryDetailPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -7,7 +8,7 @@
 
     <ScrollView Padding="16">
         <VerticalStackLayout Spacing="14" MaximumWidthRequest="760">
-
+            <!-- Header card: flag preview, country title, and favourite toggle button -->
             <Border Padding="12" StrokeShape="RoundRectangle 14">
                 <VerticalStackLayout Spacing="10">
                     <Image
@@ -28,7 +29,7 @@
                         Clicked="OnToggleFavouriteClicked" />
                 </VerticalStackLayout>
             </Border>
-
+            <!-- Key facts table: labels in column 0, values populated from code-behind in column 1 -->
             <Border Padding="14" StrokeShape="RoundRectangle 14">
                 <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
                     <Label Grid.Row="0" Grid.Column="0" Text="Capital" FontAttributes="Bold" />
@@ -56,7 +57,7 @@
                     <Label x:Name="CoordinatesLabel" Grid.Row="7" Grid.Column="1" />
                 </Grid>
             </Border>
-
+            <!-- Land borders section -->
             <Border Padding="14" StrokeShape="RoundRectangle 14">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Borders" FontAttributes="Bold" />
