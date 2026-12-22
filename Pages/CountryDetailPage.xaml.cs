@@ -3,6 +3,7 @@ using WorldExplorer.Services;
 
 namespace WorldExplorer.Pages;
 
+// Receives the selected CountryRecord passed via Shell navigation parameters
 [QueryProperty(nameof(Country), "Country")]
 public partial class CountryDetailPage : ContentPage
 {
@@ -10,6 +11,7 @@ public partial class CountryDetailPage : ContentPage
     private CountryRecord? _country;
     private UserPreferencesData _prefs = new();
 
+    // Setting this property triggers UI binding whenever a country is passed in
     public CountryDetailPage(LocalStorageService storage)
     {
         InitializeComponent();
@@ -26,21 +28,22 @@ public partial class CountryDetailPage : ContentPage
         }
     }
 
+    // Loads user preferences and populates all UI labels and the flag image
     private async Task BindCountryAsync()
     {
         if (_country is null)
             return;
-
+        // Fetch latest preferences (needed for compact number formatting and favourites)
         _prefs = await _storage.LoadUserStateAsync();
-
+        // Set page title, country name, and flag image (if URL is present)
         Title = _country.DisplayName;
         NameLabel.Text = _country.DisplayName;
         FlagImage.Source = string.IsNullOrWhiteSpace(_country.FlagUrl) ? null : _country.FlagUrl;
-
+        // Display location details with a fallback when subregion is missing
         CapitalLabel.Text = _country.CapitalDisplay;
         RegionLabel.Text = _country.RegionDisplay;
         SubregionLabel.Text = string.IsNullOrWhiteSpace(_country.Subregion) ? "N/A" : _country.Subregion;
-
+        // Format population and area according to the user's Compact Numbers setting
         PopulationLabel.Text = FormatNumber(_country.Population, _prefs.UseCompactNumbers);
         AreaLabel.Text = _country.Area is > 0
             ? $"{FormatNumber(_country.Area.Value, _prefs.UseCompactNumbers)} km²"
@@ -48,18 +51,18 @@ public partial class CountryDetailPage : ContentPage
 
         LanguagesLabel.Text = _country.LanguagesDisplay;
         CurrenciesLabel.Text = _country.CurrenciesDisplay;
-
+        // Show latitude/longitude rounded to 2 decimal places when available
         CoordinatesLabel.Text = _country.LatLng is { Count: >= 2 }
             ? $"{_country.LatLng[0]:0.00}, {_country.LatLng[1]:0.00}"
             : "N/A";
-
+        // Join bordering country codes into a comma-separated list
         BordersLabel.Text = _country.Borders is { Count: > 0 }
             ? string.Join(", ", _country.Borders)
             : "No land borders listed";
 
         UpdateFavouriteButtonText();
     }
-
+    // Updates the button label based on whether this country is saved as a favourite
     private void UpdateFavouriteButtonText()
     {
         if (_country is null)
@@ -68,7 +71,7 @@ public partial class CountryDetailPage : ContentPage
         var isFav = _prefs.FavouriteCodes.Contains(_country.Code);
         FavouriteButton.Text = isFav ? "Remove from Favourites" : "Add to Favourites";
     }
-
+    // Adds or removes the current country from favourites and persists the change
     private async void OnToggleFavouriteClicked(object sender, EventArgs e)
     {
         if (_country is null)
